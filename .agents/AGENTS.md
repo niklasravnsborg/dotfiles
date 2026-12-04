@@ -16,6 +16,7 @@ These apply to all writing. Before sending, ask "What makes this obviously AI ge
 - No em dashes, and no parentheses, en dashes, or hyphens standing in for them. Colons only before lists or examples. Straight quotes, sentence case headings.
 - Bold sparingly. No decorative emojis, no bold labels that repeat their sentence.
 - No canned praise, chatbot phrases ("Great question", "I hope this helps", "Let me know if"), cutoff disclaimers, or generic conclusions.
+- No estimates of how long work takes, such as "about a day" or "2 to 3 hours".
 
 ## Code
 
