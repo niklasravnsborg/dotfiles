@@ -13,7 +13,7 @@ const bindApp = (key: string, appName: string) => {
   });
 };
 
-bindApp(";", "Ghostty");
+bindApp(";", "Rex");
 bindApp("w", "Yab");
 bindApp("e", "Zed");
 bindApp("f", "Finder");

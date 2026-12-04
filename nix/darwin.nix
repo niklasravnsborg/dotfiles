@@ -265,6 +265,7 @@ in
       "kitty" # GPU-based terminal emulator
       "orbstack" # Replacement for Docker Desktop
       "proxyman" # HTTP debugging proxy
+      "rex-app" # Terminal multiplexer with persistent sessions
       "t3-code" # Agent control plane
       "tableplus" # Native GUI tool for relational databases
       "tailscale-app" # Private mesh network
