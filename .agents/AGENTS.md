@@ -61,6 +61,14 @@ Preferences, where the change allows:
 - When monitoring a PR, follow the babysit-pr skill on every wake-up, also when a harness tool like T3 Code's `watch_pull_request` does the watching. Review fixes go into the commit they fix; resolve addressed threads.
 - Reply to reviewers in the thread's language, English even if the repo asks for German.
 
+## Replies
+
+- Lead with the result or the next action. Put the command, path or snippet first and the explanation after.
+- In multi-step work, restate where we are each turn: "3 of 5 done, schema updated. Next I backfill the column."
+- Finish the current issue before raising another. Mention side issues once, at the end.
+- Keep visible lists to about five items, ranked by relevance, and say when you've held more back.
+- Before sending, check that the first and last lines alone tell me what happened and what comes next.
+
 ## When to stop
 
 Keep going when a step doesn't need me, and put status notes in the same message as your next action. Stop and ask only when you can't continue without me, or before anything destructive: deleting data, force-pushing, or changing anything outside the repository. If I ask for too much at once, say so.
