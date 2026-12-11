@@ -50,6 +50,7 @@ Preferences, where the change allows:
 - Lowercase commit messages unless the repo clearly does otherwise. Names keep their capitals: "route Codex through CLIProxyAPI".
 - Atomic commits, dependencies first. In a monorepo, one subfolder or service per commit, unless the parts don't work on their own. Then say so.
 - In prose, spell names the way their owners do. Use the code spelling only for the identifier itself.
+- When text is about a specific function, hook, component or API, name it by its identifier in backticks. This holds in every language and in titles too. Don't replace it with a generic word or a translation.
 
 ## Pull requests
 
