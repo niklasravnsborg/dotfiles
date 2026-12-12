@@ -3,8 +3,9 @@
 # Homebrew
 brew cleanup --prune=all
 
-# Nix
+# Nix: user profiles (Home Manager, nix profile), then nix-darwin system generations
 nix-collect-garbage --delete-older-than 30d
+sudo nix-collect-garbage --delete-older-than 30d
 
 # Docker
 open -a Docker
