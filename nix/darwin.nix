@@ -247,6 +247,7 @@ in
       "tdr-prism" # Frequency analyzer
 
       # Productivity
+      "anomaly-hex" # On-device voice dictation
       "anytype" # Local-first and end-to-end encrypted notes app
       "craft" # Personal knowledge management
       "missive" # Team inbox and chat tool
