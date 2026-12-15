@@ -1,6 +1,6 @@
 ---
 name: codex-implementation
-description: Ask Codex CLI (gpt-6.1-sol) to implement scoped code changes in the current repository, then have Claude inspect the resulting diff and verification. Use when the user asks for Codex or gpt-6.1-sol to write the code.
+description: Ask Codex CLI (gpt-6.2-sol) to implement scoped code changes in the current repository, then have Claude inspect the resulting diff and verification. Use when the user asks for Codex or gpt-6.2-sol to write the code.
 ---
 
 # Codex Implementation

@@ -27,7 +27,7 @@ PROMPT="$ARTIFACT_DIR/prompt.md"
 
 # Write a self-contained prompt to $PROMPT, then run:
 codex exec \
-  -m gpt-6-astra \
+  -m gpt-6.3-astra \
   -C "$PWD" \
   --add-dir "$ARTIFACT_DIR" \
   -s danger-full-access \

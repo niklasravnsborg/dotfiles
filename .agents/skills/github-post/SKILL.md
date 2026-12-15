@@ -19,7 +19,7 @@ GitHub renders the alert with its own icon and label, so the line carries no
 emoji of its own.
 
 `MODEL-ID` is your own model identifier, no harness suffixes: `claude-opus-5`,
-`claude-fable-5-1`, `gpt-6.1-sol`.
+`claude-fable-5-2`, `gpt-6.2-sol`.
 
 This covers issue bodies, issue comments, PR comments, replies to review
 threads and review bodies. Anything a human reads as Niklas speaking needs the
