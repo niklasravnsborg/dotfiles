@@ -14,42 +14,31 @@ pick it up without the conversation that produced it.
    state. Answer what the code can answer yourself.
 2. Ask about the decisions that are still open, one at a time, until the
    design holds together. For a big or fuzzy plan, use the grill-me skill.
-3. Write the issue with the template below and create it with
-   `gh issue create`, following the github-post skill. Don't ask for review
-   first; share the URL.
+3. Write the issue and create it with `gh issue create`, following the
+   github-post skill. Don't ask for review first; share the URL.
 
-Small issues stay small. Skip a section rather than pad it.
+## Structure
 
-## Template
+Every issue starts with `## Problem`: what's wrong or missing, and why it
+matters now.
 
-```md
-## Problem
+Everything after it follows the content, with headings only where they help
+the reader. Cover what applies:
 
-What's wrong or missing, and why it matters now.
+- what we'll do and the choices behind it, such as modules and their
+  interfaces, schema or API changes, and alternatives we rejected and why
+- for a refactor, the interface: the signature, a usage example, and what it
+  hides from callers
+- when the approach isn't obvious, how to test it: which boundary, and which
+  existing tests become redundant
+- what the issue deliberately leaves out
 
-## Decision
+The reader should be able to tell when the work is done, such as which check
+has to pass. Say it in the text, not as a checklist.
 
-What we'll do and the choices behind it: modules and their interfaces,
-schema or API changes, alternatives we rejected and why.
+Small issues stay small. Leave out what doesn't apply rather than pad it.
 
-## Done when
-
-- [ ] Observable, checkable outcome
-- [ ] ...
-
-## Out of scope
-
-What this issue deliberately leaves out.
-```
-
-Add a section only when the issue needs it:
-
-- **Interface**, for refactors: the signature, a usage example, and what it
-  hides from callers.
-- **Testing**, when the approach isn't obvious: which boundary to test and
-  which existing tests become redundant.
-
-No file paths or code snippets beyond the interface sketch. They go stale
+No file paths or code snippets beyond an interface sketch. They go stale
 before the issue is done.
 
 ## Splitting
@@ -57,5 +46,5 @@ before the issue is done.
 If the work is too big for one PR, propose thin vertical slices. Each slice
 is a narrow path through every layer that can be verified on its own. Show
 the list with dependencies, agree on it with the user, then create one issue
-per slice in dependency order. Each slice issue uses the same template, links
-the parent issue and names what it's blocked by.
+per slice in dependency order. Each slice issue links the parent issue and
+names what it's blocked by.
