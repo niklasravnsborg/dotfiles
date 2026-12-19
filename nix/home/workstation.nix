@@ -3,6 +3,7 @@
   config,
   lib,
   llmAgents,
+  nikspkgs,
   secretsPath,
   dotfile,
   dotfilePath,
@@ -12,6 +13,7 @@
 let
   homePath = config.home.homeDirectory;
   llmAgentPackages = llmAgents.packages.${pkgs.stdenv.hostPlatform.system};
+  nikspkgsPackages = nikspkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   claudeCode = pkgs.symlinkJoin {
     name = "claude-code-with-node";
     paths = [ llmAgentPackages.claude-code ];
@@ -253,6 +255,8 @@ in
       pkgs.gh-pr-review
       # Stacked PRs: link dependent PRs, rebase and push the layers
       pkgs.gh-stack
+      # Publish Markdown and HTML reports to a PR's Artifacts tab
+      nikspkgsPackages.gh-pr-artifact
     ];
   };
 }

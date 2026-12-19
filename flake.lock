@@ -125,6 +125,21 @@
         "type": "github"
       }
     },
+    "nikspkgs": {
+      "locked": {
+        "lastModified": 1797698398,
+        "narHash": "sha256-mcyLEQnePEG+mb8Yv/zygMeNeEsz780VajIPuF4b/Gw=",
+        "owner": "niklasravnsborg",
+        "repo": "nikspkgs",
+        "rev": "a103f44c51d7d41ae96949dd91917dea7e9ebc7b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "niklasravnsborg",
+        "repo": "nikspkgs",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -231,6 +246,7 @@
         "dotfiles-secrets": "dotfiles-secrets",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
+        "nikspkgs": "nikspkgs",
         "nix-darwin": "nix-darwin",
         "nix-darwin-custom-icons": "nix-darwin-custom-icons",
         "nix-homebrew": "nix-homebrew",

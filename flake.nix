@@ -13,6 +13,8 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     systems.url = "github:nix-systems/default";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    # My nixpkgs fork for packages that aren't upstream yet
+    nikspkgs.url = "github:niklasravnsborg/nikspkgs";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +63,7 @@
         _module.args = {
           inherit secretsPath;
           llmAgents = inputs.llm-agents;
+          nikspkgs = inputs.nikspkgs;
         };
       };
       homeManagerConfig = {
