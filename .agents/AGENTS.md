@@ -22,6 +22,7 @@ These apply to all writing. Before sending, ask "What makes this obviously AI ge
 
 - YAGNI unless told otherwise. Bold ideas are welcome when they clearly pay off.
 - Complexity belongs at the boundaries. Code that talks to external services absorbs their quirks and returns clean internal types. Core logic stays pure, UI only renders state.
+- Think past the incident. When a fix needs a one-off workaround, such as a manual script, a copied token or a hand-run query, ask what the system would need to handle it on its own next time. Propose that design next to the quick fix, with what each costs, and say which one you'd pick. Also look for the gap that let the problem through unnoticed.
 - Inferred types over annotations. Never use `any` unless truly necessary or I ask for it.
 - Comments describe how a function or module is used, and move when the code moves. Don't annotate every line.
 - Users notice a dropped frame, a lying spinner, and a stale label. No continuously repainting animations; they peg the GPU on high-refresh displays.
