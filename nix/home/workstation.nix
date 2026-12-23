@@ -27,28 +27,24 @@ let
   # Routes Codex through CLIProxyAPI. ~/.codex/config.toml is written by Codex itself,
   # so the provider comes in as -c flags, which ~/.codex/config.toml can't override.
   cliProxyKey = config.sops.secrets."cli-proxy-api/key".path;
-  codex = pkgs.symlinkJoin {
-    name = "codex-cli-proxy";
-    paths = [ llmAgentPackages.codex ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      wrapProgram $out/bin/codex ${
-        lib.escapeShellArgs (
-          lib.concatMap
-            (flag: [
-              "--add-flag"
-              flag
-            ])
-            [
-              "-c"
-              "model_provider=cli-proxy"
-              "-c"
-              ''model_providers.cli-proxy={name="CLIProxyAPI", base_url="https://cli-proxy.tail7b070d.ts.net/v1", wire_api="responses", auth={command="${pkgs.coreutils}/bin/cat", args=["${cliProxyKey}"]}}''
-            ]
-        )
-      }
-    '';
-  };
+
+  # macOS starts the Codex that ships with the ChatGPT app. Computer use fails to
+  # connect from the Nix build, which isn't signed by OpenAI.
+  codexBin =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
+    else
+      lib.getExe' llmAgentPackages.codex "codex";
+  codex = pkgs.writeShellScriptBin "codex" ''
+    exec ${codexBin} ${
+      lib.escapeShellArgs [
+        "-c"
+        "model_provider=cli-proxy"
+        "-c"
+        ''model_providers.cli-proxy={name="CLIProxyAPI", base_url="https://cli-proxy.tail7b070d.ts.net/v1", wire_api="responses", auth={command="${pkgs.coreutils}/bin/cat", args=["${cliProxyKey}"]}}''
+      ]
+    } "$@"
+  '';
 in
 {
   imports = [ ./base.nix ];
