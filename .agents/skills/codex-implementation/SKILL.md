@@ -13,13 +13,19 @@ Do not let Codex commit, push, deploy, or edit global config unless the user exp
 
 1. Pin the current state with `git status --short` and note any user changes already present.
 2. Define the implementation scope: files or behavior to change, files to avoid, constraints, and verification commands.
-3. Create a temporary artifact directory for Codex's report.
-4. Run `codex exec` with repo write access.
-5. After Codex exits, inspect `git status` and `git diff`.
+3. Write a self-contained prompt.
+4. Start Codex on one of the routes below.
+5. After Codex finishes, inspect `git status` and `git diff`.
 6. Run the cheapest reliable verification yourself when practical.
 7. Report what Codex changed, what Claude verified, and any remaining risks.
 
-Use this command shape:
+## Start Codex
+
+Set reasoning effort to high on either route, the Codex default is low.
+
+In T3 Code, call `delegate_task` with `role: "implementation"`, the Codex provider and `gpt-6.2-sol` from `orchestrator_capabilities`, and `target.options: { reasoningEffort: "high" }`. The prompt goes in `task`, and the report comes back as the result. Use `isolation: "worktree"` when several run in parallel.
+
+Otherwise run `codex exec`:
 
 ```bash
 ARTIFACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/codex-implementation.XXXXXX")"
@@ -31,6 +37,7 @@ codex exec \
   -C "$PWD" \
   --add-dir "$ARTIFACT_DIR" \
   -s workspace-write \
+  -c model_reasoning_effort="high" \
   -o "$REPORT" \
   "$(cat "$PROMPT")"
 ```
@@ -58,7 +65,6 @@ Keep the task bounded. If the requested work bundles several substantial changes
 You are implementing a scoped change for Claude.
 
 Repository: /absolute/path/to/repo
-Artifact directory: /tmp/codex-implementation.xxxxxx
 
 Goal:
 - Add keyboard navigation to the command palette.
@@ -89,4 +95,4 @@ Report:
 
 Always inspect Codex's diff before telling the user the work is done. Revert only Codex-created mistakes when you are sure they are not user changes. If Codex leaves the repo in a worse state or changes unrelated files, stop and report the issue with the diff summary.
 
-If `codex` is not installed or the command fails, report the error and offer to implement the change directly instead.
+If neither route works, report the error and offer to implement the change directly instead.

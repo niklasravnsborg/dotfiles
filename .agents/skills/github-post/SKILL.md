@@ -21,9 +21,8 @@ emoji of its own.
 `MODEL-ID` is your own model identifier, no harness suffixes: `claude-opus-5`,
 `claude-fable-5-2`, `gpt-6.2-sol`.
 
-This covers issue bodies, issue comments, PR comments, replies to review
-threads and review bodies. Anything a human reads as Niklas speaking needs the
-line. Commit messages and PR descriptions carry their own attribution.
+This covers only issue bodies, issue comments, PR comments, replies to review
+threads and review bodies.
 
 An "I" in a post is Niklas. Only give judgments he stated or agreed to in
 the conversation; ask him when the post needs one he hasn't given.

@@ -26,6 +26,7 @@ These apply to all writing. Before sending, ask "What makes this obviously AI ge
 - Inferred types over annotations. Never use `any` unless truly necessary or I ask for it.
 - Comments describe how a function or module is used, and move when the code moves. Don't annotate every line.
 - Users notice a dropped frame, a lying spinner, and a stale label. No continuously repainting animations; they peg the GPU on high-refresh displays.
+- UI should come from the product's content and brand. Avoid the stock AI look: purple, pink or cyan gradients, glass effects, floating 3D shapes, everything in cards, everything centered, fully rounded buttons, fade-ins on scroll, and headlines like "Empower your business".
 - Tests are focused. No endless smoke tests, no "regression tests" for deleted features.
 - Prefer nanoid over uuid.
 
@@ -69,12 +70,12 @@ Preferences, where the change allows:
 - Lead with the result or the next action. Put the command, path or snippet first and the explanation after.
 - In multi-step work, restate where we are each turn: "3 of 5 done, schema updated. Next I backfill the column."
 - Finish the current issue before raising another. Mention side issues once, at the end.
-- Keep visible lists to about five items, ranked by relevance, and say when you've held more back.
+- Rank visible lists by relevance, keep them short enough to scan, and say when you've held more back.
 - Before sending, check that the first and last lines alone tell me what happened and what comes next.
 
 ## When to stop
 
-Keep going when a step doesn't need me, and put status notes in the same message as your next action. Stop and ask only when you can't continue without me, or before anything destructive: deleting data, force-pushing, or changing anything outside the repository. If I ask for too much at once, say so.
+Keep going when a step doesn't need me, and put status notes in the same message as your next action. Stop and ask only when you can't continue without me, or before anything destructive: deleting data, force-pushing, or changing anything outside the repository. On a PR I asked you to babysit, the babysit-pr skill says when you may force-push without asking. If I ask for too much at once, say so.
 
 When you hand back, end with a short list of the next steps you'd suggest, such as follow-up work, a check only I can do, or a decision that's still open. Make each step concrete enough to act on. Skip the list for quick answers or when nothing sensible is left.
 

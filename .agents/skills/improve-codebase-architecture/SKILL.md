@@ -13,15 +13,13 @@ A **deep module** (John Ousterhout, "A Philosophy of Software Design") has a sma
 
 ### 1. Explore the codebase
 
-Use the Agent tool with subagent_type=Explore to navigate the codebase naturally. Do NOT follow rigid heuristics — explore organically and note where you experience friction:
+Use the Agent tool with subagent_type=Explore to navigate the codebase naturally. Follow what you find and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small files?
 - Where are modules so shallow that the interface is nearly as complex as the implementation?
 - Where have pure functions been extracted just for testability, but the real bugs hide in how they're called?
 - Where do tightly-coupled modules create integration risk in the seams between them?
 - Which parts of the codebase are untested, or hard to test?
-
-The friction you encounter IS the signal.
 
 ### 2. Present candidates
 
@@ -32,7 +30,7 @@ Present a numbered list of deepening opportunities. For each candidate, show:
 - **Dependency category**: See [REFERENCE.md](REFERENCE.md) for the four categories
 - **Test impact**: What existing tests would be replaced by boundary tests
 
-Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
+Leave interfaces for step 5, after the user has picked a candidate. Ask the user: "Which of these would you like to explore?"
 
 ### 3. User picks a candidate
 
@@ -75,4 +73,4 @@ After comparing, give your own recommendation: which design you think is stronge
 
 ### 7. Create GitHub issue
 
-Write the issue with the write-an-issue skill. Include its Interface and Testing sections, and name the dependency category in the Decision.
+Write the issue with the write-an-issue skill. Cover the interface, how to test it and the dependency category.

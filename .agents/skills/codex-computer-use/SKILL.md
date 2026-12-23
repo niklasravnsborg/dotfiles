@@ -7,18 +7,22 @@ description: Runs Codex CLI as a separate local verification agent for computer-
 
 Use Codex as a separate local verification agent when the task needs real UI interaction, screenshots, simulator/browser/device state, or an independent runtime check outside Claude's current context.
 
-Do not use this for ordinary code reading, typechecking, linting, or tests Claude can run directly. Launching apps, simulators, or browsers to verify the requested work is fine without asking; ask first only if the run could disrupt the user's environment beyond that, such as closing their apps, changing system settings, or acting on real accounts or data.
+Do not use this for ordinary code reading, typechecking, linting, or tests Claude can run directly. Launching apps or browsers to verify the requested work is fine without asking. Boot the iOS Simulator only when the user asked for it, and shut it down afterwards. Ask first if the run could disrupt the user's environment beyond that, such as closing their apps, changing system settings, or acting on real accounts or data.
 
 ## Workflow
 
 1. Identify the app, flow, route, screen, or behavior to verify.
-2. Start or locate any required local server, simulator, app, or browser target.
+2. Locate the running dev server, and open the app or browser target. Don't start a dev server; if none is running, tell the user.
 3. Create a temporary artifact directory for Codex's prompt, report, screenshots, and videos.
-4. Run `codex exec` with enough sandbox access for computer-use verification.
+4. Start Codex on one of the routes below.
 5. Read Codex's report and inspect referenced artifacts when possible.
 6. Confirm the result to the user, separating observed behavior from unverified Codex claims.
 
-Use this command shape:
+## Start Codex
+
+In T3 Code, call `delegate_task` with `role: "test"` and the Codex provider and `gpt-6.3-astra` from `orchestrator_capabilities`. The prompt goes in `task` and names the artifact directory.
+
+Otherwise run `codex exec`:
 
 ```bash
 ARTIFACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/codex-computer-use.XXXXXX")"
@@ -37,7 +41,7 @@ codex exec \
 
 Use `-s danger-full-access` only for computer-use runs that need app launching, browser automation, simulator interaction, screenshots, or machine-level inspection. For browser-only checks that can stay inside the repo and a local server, `-s workspace-write` is acceptable.
 
-If `codex` is not installed or the command fails, report the error and run the verification yourself if you can.
+If neither route works, report the error and run the verification yourself if you can.
 
 ## Prompt Requirements
 
@@ -51,7 +55,7 @@ Tell Codex:
 - To avoid destructive actions, production data changes, purchases, sends, or account mutations unless explicitly authorized.
 - After launching an app, wait briefly for the window/accessibility tree to settle; retry failed computer-use reads/actions with short backoff before declaring the tool blocked.
 - If computer-use accessibility/click/key actions fail and Codex uses screenshots, AppleScript, CLI, APIs, app scripting, or any other substitute mechanism, it must report the result as degraded/partial verification, not a full computer-use pass.
-- To write a durable interim report in the artifact directory before long waits, polling loops, or diagnostics; do not rely only on `codex exec -o` for final output.
+- To write a durable interim report in the artifact directory before long waits, polling loops, or diagnostics; do not rely only on the final reply.
 - To report observed behavior, artifacts created, errors encountered, and confidence level.
 
 ## Example Prompt
