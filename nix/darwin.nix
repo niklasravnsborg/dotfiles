@@ -43,6 +43,8 @@ in
       "Microsoft OneNote"
       "Microsoft Teams"
       "Microsoft Word"
+      "Missive"
+      "Notion Calendar"
       "Spotify"
       "Telegram"
       "Visual Studio Code"

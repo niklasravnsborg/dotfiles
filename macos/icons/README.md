@@ -4,6 +4,12 @@ The icons in this folder belong to their respective owners and are used here for
 
 ## Icon Sources
 
+**Missive**  
+Dark version of the original app icon
+
+**Notion Calendar**  
+[abhi10-89](https://macosicons.com/icon/notion-calendar-kwvEpD14oP)
+
 **Visual Studio Code**  
 [vitor.hugo](https://macosicons.com/#/u/vitor.hugo)
 
