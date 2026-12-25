@@ -14,7 +14,7 @@ const bindApp = (key: string, appName: string) => {
 };
 
 bindApp(";", "Rex");
-bindApp("w", "Search");
+bindApp("w", "Radian");
 bindApp("e", "Zed");
 bindApp("f", "Finder");
 bindApp("c", "Beeper Desktop");
