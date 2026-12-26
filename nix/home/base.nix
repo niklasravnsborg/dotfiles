@@ -48,6 +48,7 @@ in
     home.packages = with pkgs; [
       any-nix-shell # Run nix-shell in any directory
       btop # Monitor of resources
+      cloudflare-speed-cli # Internet speed test against Cloudflare
       delta # Syntax-highlighter for git and diff output
       fd # Alternative to find
       git # Version control system
