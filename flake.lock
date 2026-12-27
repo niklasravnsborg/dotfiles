@@ -49,10 +49,10 @@
     "dotfiles-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798237388,
-        "narHash": "sha256-b5DQc8S5rPnHd+iZStcgNu71zPM7zjDaRJiwqmlqaP8=",
+        "lastModified": 1798292740,
+        "narHash": "sha256-e12WEMHEdTxjL8gmztQ2w9hNKFRdB+x6QZ2JEelOtOU=",
         "ref": "refs/heads/main",
-        "rev": "b353bf52a1689e0d46c12f50816bcfc08f131487",
+        "rev": "fcfaf593ca3997fd98154b844b2c1ce273fb7c6f",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/niklasravnsborg/dotfiles-secrets"
