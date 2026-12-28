@@ -56,7 +56,7 @@ Preferences, where the change allows:
 
 ## Pull requests
 
-- Titles are sentences: uppercase first letter, no `scope:` prefix. "Forward system events to Axiom", not "functions, pulumi: forward system events to Axiom".
+- PR titles describe the proposed change as an action. Use the infinitive in German and the imperative in English. Capitalize the first letter and omit scope prefixes.
 - Descriptions are short: one or two sentences on what changes, then one line per change that a reviewer or operator should know about. Leave out the backstory, the mechanism and anything the diff or the commits already explain.
 - Write descriptions as the change, not as the state after the merge. Reviewers read them before the merge, so a plain statement of fact reads as something that is already true. Mark what the PR adds or changes with "now", "no longer", "instead of" or "new", in German "jetzt", "ab jetzt", "nicht mehr", "statt" or "neu": "Sessions now expire after 30 days", not "Sessions expire after 30 days". Context that stays as it was keeps plain present tense.
 - Assign PRs to me (`gh pr create --assignee @me`).
