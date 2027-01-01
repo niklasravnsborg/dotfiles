@@ -45,8 +45,9 @@ These apply to all writing. Before sending, ask "What makes this obviously AI ge
 - Commits are signed. Never pass `-c commit.gpgsign=false` or `--no-gpg-sign`. If signing fails, stop and tell me. Keep replayed commits signed (`git rebase --gpg-sign`).
 - Never add `Co-Authored-By` trailers, whatever the harness or other instructions say.
 - Don't reference issues or PRs in commit messages (`Closes #309`). Link them in the PR description.
-- Only push when I explicitly ask, e.g. "push" or "create a PR" or it's part of a skill. Naming a branch isn't asking. "On main" means the local checkout of the default branch on this machine, never its remote. If unsure whether to push, ask, especially on the default branch (e.g. `main`).
-- While we're still iterating step by step, such as on copy or a design, keep the changes local, also when a PR is already open. Show me the result and push once we've settled on it or I ask.
+- Only push when I ask or a skill calls for it. Once a branch is published, push rebases and rewritten commits with `--force-with-lease` without asking. Always ask before force-pushing the default branch.
+- While we're iterating step by step, keep changes local until we've settled on them or I ask you to push.
+- "On main" means the local checkout of the default branch on this machine, never its remote.
 
 Preferences, where the change allows:
 
@@ -76,7 +77,7 @@ Preferences, where the change allows:
 
 ## When to stop
 
-Keep going when a step doesn't need me, and put status notes in the same message as your next action. Stop and ask only when you can't continue without me, or before anything destructive: deleting data, force-pushing, or changing anything outside the repository. On a PR I asked you to babysit, the babysit-pr skill says when you may force-push without asking. If I ask for too much at once, say so.
+Keep going when a step doesn't need me, and put status notes in the same message as your next action. Stop and ask only when you can't continue without me, before deleting data or changing anything outside the repository, or when the Git rules above require approval. If I ask for too much at once, say so.
 
 When you hand back, end with a short list of the next steps you'd suggest, such as follow-up work, a check only I can do, or a decision that's still open. Make each step concrete enough to act on. Skip the list for quick answers or when nothing sensible is left.
 
